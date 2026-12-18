@@ -5,171 +5,139 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ch3ckc@de">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="claude:search" content="ch3ckc@de setup app for LARP ROM 18. Enter the access code, add the app to the Home Screen, do the jailbreak check, add the repo sources to Sileo, review optional tweaks, then finish. Black and white gate, lime setup screens.">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="claude:search" content="ch3ckc@de setup app for LARP ROM 18. Enter the access code, add the app to the Home Screen, do the jailbreak check, add the repo sources to Sileo, review optional tweaks, then finish. Black full-screen iOS style setup with blue buttons.">
 <title>ch3ckc@de</title>
 <style>
-:root{--lime:#c6ff2e;--line:#262626;--muted:#9a9a9a}
+:root{--blue:#0a84ff;--green:#c6ff2e;--card:#1c1c1e;--sep:#38383a;--sec:#8e8e93;--mute:#636366}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#000}
-body{color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;font-size:12px;-webkit-font-smoothing:antialiased;overflow:hidden}
+body{color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
 
-/* Apple mark */
-.mark{width:84px;height:84px;display:block;margin:0 auto;color:#fff}
-.site{font-size:24px;font-weight:800;letter-spacing:1px;text-align:center;margin-top:0}
-.brand-logo{width:120px;height:auto;display:block;margin:0 auto 10px}
+/* Logo and site name */
+.brand-logo{width:130px;height:auto;display:block;margin:0 auto 12px}
+.site{font-size:24px;font-weight:800;letter-spacing:1px;text-align:center}
 
-/* LARP ROM text logo (matches the uploaded logo colors) */
-.lr{text-align:center;font-weight:900;line-height:.9;letter-spacing:-1px;user-select:none}
-.lr .top{display:block;color:#000;font-size:34px}
-.lr .bot{display:block;color:#000;font-size:34px}
-
-/* Gate (code screen): black background, white button */
-#gate{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;transition:opacity .45s ease,transform .45s ease}
+/* Code screen */
+#gate{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;transition:opacity .45s ease,transform .45s ease}
 #gate.hide{opacity:0;transform:scale(.98);pointer-events:none}
-.field{width:100%;max-width:240px;display:flex;flex-direction:column;gap:8px}
-input[type=text]{width:100%;padding:10px;font-size:14px;text-align:center;letter-spacing:3px;text-transform:uppercase;background:#000;color:#fff;border:1.5px solid #333;border-radius:10px;outline:none;transition:border-color .25s ease}
-input[type=text]:focus{border-color:#fff}
-.err{color:#ff6b6b;font-size:11px;min-height:14px;text-align:center}
+.field{width:100%;max-width:260px;display:flex;flex-direction:column;gap:10px}
+input[type=text]{width:100%;height:50px;padding:0 14px;font-size:17px;text-align:center;letter-spacing:3px;text-transform:uppercase;background:#1c1c1e;color:#fff;border:0;border-radius:14px;outline:none;font-family:inherit}
+input[type=text]::placeholder{color:var(--mute);letter-spacing:2px}
+.err{color:#ff453a;font-size:14px;min-height:18px;text-align:center}
 
-/* Buttons */
-.btn{appearance:none;border:0;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:700;cursor:pointer;background:#000;color:#fff;text-decoration:none;text-align:center;display:block;width:100%;transition:transform .15s ease,background .25s ease;font-family:inherit}
-.btn:active{transform:scale(.97)}
-.btn:disabled{background:#d4d4d4;color:#888;cursor:not-allowed}
-.btn.ghost{background:transparent;color:#000;border:1.5px solid #ccc}
-.btn.ghost:active{background:#eee}
+/* Buttons (iOS 18 style) */
+.btn{appearance:none;border:0;border-radius:14px;height:50px;padding:0 16px;width:100%;display:flex;align-items:center;justify-content:center;font-family:inherit;font-size:17px;font-weight:600;color:#fff;background:var(--blue);text-decoration:none;cursor:pointer;transition:transform .15s ease,opacity .2s ease}
+.btn:active{transform:scale(.98);opacity:.85}
+.btn:disabled{background:#2c2c2e;color:var(--mute);cursor:not-allowed}
 .btn.gate-btn{background:#fff;color:#000}
-.mini{display:inline-block;flex-shrink:0;padding:5px 8px;border-radius:7px;background:#000;color:#fff;font-size:10px;font-weight:700;text-decoration:none;transition:transform .15s ease}
-.mini:active{transform:scale(.95)}
+.btn.text{background:transparent;color:var(--blue);font-weight:500;height:44px}
+.btn.text:disabled{background:transparent;color:var(--mute)}
+.mini{display:inline-block;flex-shrink:0;padding:7px 14px;border-radius:999px;background:var(--blue);color:#fff;font-size:14px;font-weight:600;text-decoration:none}
+.mini:active{opacity:.8}
 
-/* Popup (setup) */
-#menu{position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;padding:10px;opacity:0;pointer-events:none;transition:opacity .4s ease}
+/* Setup: full screen */
+#menu{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .4s ease}
 #menu.show{opacity:1;pointer-events:auto}
-.modal{width:100%;max-width:290px;max-height:calc(100% - 4px);overflow-y:auto;background:#fff;border:1px solid #ddd;border-radius:16px;color:#000;padding:12px 12px 12px;text-align:center;transform:translateY(16px) scale(.96);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.modal{position:absolute;inset:0;overflow-y:auto;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 24px) 20px calc(env(safe-area-inset-bottom,0px) + 24px);transform:translateY(20px);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 #menu.show .modal{transform:none}
-.step{display:none;text-align:left;margin-top:8px}
-.step.active{display:block;animation:stepIn .4s cubic-bezier(.2,.8,.2,1)}
-@keyframes stepIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
-h2{margin:0 0 6px;font-size:14px;text-align:center;color:#000}
-p{color:#333;line-height:1.4;font-size:11.5px;margin:0 0 8px;text-align:center}
-.link{color:#000;text-decoration:underline;word-break:break-all;font-size:10.5px}
-.check{display:flex;align-items:center;gap:8px;background:#f5f5f5;border:1.5px solid #ccc;border-radius:10px;padding:8px 9px;margin:8px 0;cursor:pointer;font-size:11.5px;transition:border-color .25s ease}
-.check:has(input:checked){border-color:#000}
-.check input{width:16px;height:16px;accent-color:#000;flex-shrink:0}
-.row{display:flex;flex-direction:column;gap:6px;margin-top:2px}
-.hint{font-size:10.5px;color:#666;text-align:center;margin-top:4px;transition:opacity .25s}
-.warn{background:#fff8dc;border:1px solid #e6d28a;color:#6b5300;border-radius:8px;padding:7px 9px;font-size:10.5px;line-height:1.35;margin-bottom:8px;text-align:left}
+.lr{text-align:center;font-weight:900;line-height:.9;letter-spacing:-1px;color:var(--green);margin:10px 0 30px;user-select:none}
+.lr .top,.lr .bot{display:block;font-size:46px}
+.step{display:none;flex-direction:column;flex:1}
+.step.active{display:flex;animation:stepIn .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes stepIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+h2{font-size:30px;font-weight:700;margin:0 0 8px;letter-spacing:-.5px}
+.lead{font-size:17px;color:var(--sec);line-height:1.4;margin:0 0 22px}
+.card{background:var(--card);border-radius:14px;overflow:hidden;margin:0 0 18px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;font-size:16px;border-bottom:.5px solid var(--sep);color:#fff}
+.item:last-child{border-bottom:0}
+.item .sub{font-size:13px;color:var(--sec);word-break:break-all;text-align:left}
+.check input{width:26px;height:26px;accent-color:var(--blue);flex-shrink:0;margin:0}
+.link{color:var(--blue);text-decoration:none;word-break:break-all}
+.src-list{max-height:44vh;overflow-y:auto}
+.tweak-list{max-height:52vh;overflow-y:auto;list-style:none;margin:0;padding:0}
+.tweak-list li{padding:12px 16px;font-size:16px;border-bottom:.5px solid var(--sep)}
+.tweak-list li:last-child{border-bottom:0}
+.warn{background:#2c2410;color:#ffd60a;border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.4;margin:0 0 16px}
+.row{margin-top:auto;display:flex;flex-direction:column;gap:10px;padding-top:18px}
+.hint{font-size:13px;color:var(--sec);text-align:center;margin-top:10px;transition:opacity .25s ease}
+.done{font-size:15px;font-weight:600;color:#30d158;text-align:center;margin:0 0 16px}
+.big{font-size:22px;font-weight:700;color:var(--green);text-align:center;margin:20px 0 8px}
 
-/* Sources */
-.src-list{max-height:150px;overflow-y:auto;background:#f5f5f5;border:1px solid #ddd;border-radius:10px;padding:2px 8px;margin:0 0 4px}
-.src{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:5px 0;border-bottom:1px solid #e5e5e5}
-.src:last-child{border-bottom:0}
-.src span{font-size:9px;color:#222;word-break:break-all;text-align:left}
-
-/* Tweaks */
-.tweaks{columns:2;column-gap:8px;font-size:9.5px;color:#222;margin:0 0 4px;list-style:none;background:#f5f5f5;border:1px solid #ddd;border-radius:10px;padding:7px 9px;max-height:150px;overflow-y:auto}
-.tweaks li{break-inside:avoid;padding:2px 0}
-
-/* Home Screen mockups */
-.shots{display:flex;gap:6px;justify-content:center;margin:4px 0}
-.shot{flex:1;max-width:100px;text-align:center;font-size:9.5px;color:#ddd}
-.shot svg{width:100%;height:auto;display:block;margin-bottom:3px}
-.steps-txt{font-size:10.5px;color:#333;line-height:1.4;margin:4px 0 6px;padding-left:16px;text-align:left}
-.done{font-size:11px;font-weight:700;color:#000;text-align:center;margin:4px 0}
-.big{font-size:15px;font-weight:800;color:#000;text-align:center;margin:4px 0 8px}
-
-#installGate{position:fixed;inset:0;flex-direction:column;align-items:center;justify-content:center;padding:16px;text-align:center;background:#000;color:#fff;overflow-y:auto}
-#installGate.show{display:flex!important}
-#installGate .shots{margin:10px 0}
-#installGate .steps-txt{text-align:left;max-width:260px}
-#installGate .hint{margin-top:8px;color:#aaa}
-#installGate h2{color:#fff}
-#installGate p,#installGate .steps-txt{color:#ddd}
+/* Install screen (shown when not opened from the Home Screen) */
+#installGate{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;background:#000;overflow-y:auto}
+#installGate.show{display:flex}
+#installGate h2{font-size:24px;margin:0 0 8px}
+#installGate .lead{margin:0 0 16px;font-size:16px}
+.shots{display:flex;gap:10px;justify-content:center;margin:6px 0 14px;width:100%;max-width:300px}
+.shot{flex:1;max-width:140px;text-align:center;font-size:12px;color:#c7c7cc}
+.shot svg{width:100%;height:auto;display:block;margin-bottom:4px}
+.steps-txt{font-size:15px;color:#c7c7cc;line-height:1.5;margin:0;padding-left:20px;text-align:left;max-width:300px}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<!-- Apple mark -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <mask id="mk" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="120">
-      <rect x="0" y="0" width="100" height="120" fill="#fff"/>
-      <circle cx="100" cy="40" r="13" fill="#000"/>
-      <rect x="24" y="50" width="14" height="14" rx="3" fill="#000"/>
-      <rect x="42" y="50" width="14" height="14" rx="3" fill="#000"/>
-      <rect x="60" y="50" width="14" height="14" rx="3" fill="#000"/>
-      <rect x="24" y="68" width="14" height="14" rx="3" fill="#000"/>
-      <rect x="42" y="68" width="14" height="14" rx="3" fill="#000"/>
-      <rect x="60" y="68" width="14" height="14" rx="3" fill="#000"/>
-    </mask>
-  </defs>
-  <symbol id="apple" viewBox="0 0 100 120">
-    <path fill="currentColor" mask="url(#mk)" d="M50 27 C43 17 30 14 21 19 C9 26 3 42 5 62 C7 86 19 109 33 114 C41 117 46 113 50 113 C54 113 59 117 67 114 C81 109 93 86 95 62 C96 48 92 36 85 29 C79 23 71 21 65 25 C60 28 56 27 50 27 Z"/>
-    <path fill="currentColor" d="M62 26 C58 16 62 4 74 2 C76 14 72 24 62 26 Z"/>
-  </symbol>
-</svg>
-
 <!-- Shown instead of the code screen when the app is NOT on the Home Screen -->
-<div id="installGate" style="display:none">
-  
-  <img class="brand-logo" src="logo.png" alt="logo">
-    <div class="site">ch3ckc@de</div>
-  <h2>Add this app to your Home Screen first</h2>
-  <p>You need to add this app to your Home Screen before you can continue. Then open it from the icon.</p>
+<div id="installGate">
+  <svg class="brand-logo" viewBox="0 0 149 88" aria-hidden="true">
+    <polygon fill="#fff" points="82,0 81,1 134,58 107,59 81,87 108,87 134,58 148,57 148,30 134,29 107,0"/>
+    <polygon fill="#fff" points="40,0 13,29 0,30 0,58 13,58 40,87 66,87 14,30 40,29 66,1"/>
+  </svg>
+  <div class="site">ch3ckc@de</div>
+  <h2 style="margin-top:22px">Add to Home Screen first</h2>
+  <p class="lead">Add this app to your Home Screen, then open it from the icon to continue.</p>
   <div class="shots">
-        <div class="shot">
-          <svg viewBox="0 0 150 240" aria-hidden="true">
-            <rect x="2" y="2" width="146" height="236" rx="18" fill="#000" stroke="#fff"/>
-            <rect x="14" y="18" width="122" height="22" rx="8" fill="#fff"/>
-            <rect x="14" y="50" width="122" height="130" rx="6" fill="#111"/>
-            <rect x="22" y="62" width="80" height="6" rx="3" fill="#fff"/>
-            <rect x="22" y="76" width="106" height="6" rx="3" fill="#fff"/>
-            <rect x="22" y="90" width="94" height="6" rx="3" fill="#fff"/>
-            <rect x="0" y="196" width="150" height="44" fill="#000"/>
-            <circle cx="75" cy="218" r="15" fill="none" stroke="#fff" stroke-width="3"/>
-            <path d="M75 212 V224 M70 217 L75 212 L80 217" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
-          </svg>
-          1. Tap Share
-        </div>
-        <div class="shot">
-          <svg viewBox="0 0 150 240" aria-hidden="true">
-            <rect x="2" y="2" width="146" height="236" rx="18" fill="#000" stroke="#fff"/>
-            <rect x="0" y="90" width="150" height="150" fill="#000"/>
-            <rect x="14" y="104" width="122" height="22" rx="6" fill="#fff"/>
-            <rect x="14" y="134" width="122" height="22" rx="6" fill="#fff"/>
-            <rect x="8" y="164" width="134" height="26" rx="7" fill="none" stroke="#fff" stroke-width="2.5"/>
-            <rect x="14" y="170" width="90" height="6" rx="3" fill="#fff"/>
-            <rect x="14" y="200" width="122" height="22" rx="6" fill="#fff"/>
-          </svg>
-          2. Add to Home Screen
-        </div>
-      </div>
-      
+    <div class="shot">
+      <svg viewBox="0 0 150 240" aria-hidden="true">
+        <rect x="2" y="2" width="146" height="236" rx="18" fill="#000" stroke="#fff"/>
+        <rect x="14" y="18" width="122" height="22" rx="8" fill="#fff"/>
+        <rect x="14" y="50" width="122" height="130" rx="6" fill="#111"/>
+        <rect x="22" y="62" width="80" height="6" rx="3" fill="#fff"/>
+        <rect x="22" y="76" width="106" height="6" rx="3" fill="#fff"/>
+        <rect x="22" y="90" width="94" height="6" rx="3" fill="#fff"/>
+        <rect x="0" y="196" width="150" height="44" fill="#000"/>
+        <circle cx="75" cy="218" r="15" fill="none" stroke="#fff" stroke-width="3"/>
+        <path d="M75 212 V224 M70 217 L75 212 L80 217" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>
+      1. Tap Share
+    </div>
+    <div class="shot">
+      <svg viewBox="0 0 150 240" aria-hidden="true">
+        <rect x="2" y="2" width="146" height="236" rx="18" fill="#000" stroke="#fff"/>
+        <rect x="0" y="90" width="150" height="150" fill="#000"/>
+        <rect x="14" y="104" width="122" height="22" rx="6" fill="#fff"/>
+        <rect x="14" y="134" width="122" height="22" rx="6" fill="#fff"/>
+        <rect x="8" y="164" width="134" height="26" rx="7" fill="none" stroke="#fff" stroke-width="2.5"/>
+        <rect x="14" y="170" width="90" height="6" rx="3" fill="#fff"/>
+        <rect x="14" y="200" width="122" height="22" rx="6" fill="#fff"/>
+      </svg>
+      2. Add to Home Screen
+    </div>
+  </div>
   <ol class="steps-txt">
-        <li>Tap Share at the bottom of Safari.</li>
-        <li>Scroll down and tap Add to Home Screen.</li>
-        <li>Tap Add in the top right.</li>
-      </ol>
-  <p class="hint">Open this app from your Home Screen icon to continue.</p>
+    <li>Tap Share at the bottom of Safari.</li>
+    <li>Scroll down and tap Add to Home Screen.</li>
+    <li>Tap Add in the top right.</li>
+  </ol>
 </div>
 
 <!-- Screen 1: code gate -->
 <div id="gate">
-  <div>
-    
-    <img class="brand-logo" src="logo.png" alt="logo">
-    <div class="site">ch3ckc@de</div>
-  </div>
+  <svg class="brand-logo" viewBox="0 0 149 88" aria-hidden="true">
+    <polygon fill="#fff" points="82,0 81,1 134,58 107,59 81,87 108,87 134,58 148,57 148,30 134,29 107,0"/>
+    <polygon fill="#fff" points="40,0 13,29 0,30 0,58 13,58 40,87 66,87 14,30 40,29 66,1"/>
+  </svg>
+  <div class="site">ch3ckc@de</div>
   <div class="field">
-    <input id="code" type="text" placeholder="ENTER CODE" autocomplete="off" autocapitalize="characters" spellcheck="false">
+    <input id="code" type="text" placeholder="Enter code" autocomplete="off" autocapitalize="characters" spellcheck="false">
     <button class="btn gate-btn" id="unlockBtn">Unlock</button>
     <div class="err" id="err"></div>
   </div>
 </div>
 
-<!-- Setup popup -->
+<!-- Setup: full screen -->
 <div id="menu" role="dialog" aria-modal="true">
   <div class="modal">
     <div class="lr">
@@ -180,105 +148,69 @@ p{color:#333;line-height:1.4;font-size:11.5px;margin:0 0 8px;text-align:center}
     <!-- Step 0: welcome -->
     <section class="step" data-step="0">
       <h2>Welcome to LARP ROM 18 Setup</h2>
-      <p>This walks you through everything, one step at a time.</p>
-      <button class="btn" data-go="1">Let's start</button>
-    </section>
-
-    <!-- Step 1: Home Screen -->
-    <section class="step" data-step="1">
-      <h2>Add this app to your Home Screen</h2>
-      <p>Do this first so setup stays saved on your phone.</p>
-      <div class="shots">
-        <div class="shot">
-          <svg viewBox="0 0 150 240" aria-hidden="true">
-            <rect x="2" y="2" width="146" height="236" rx="18" fill="#000" stroke="#fff"/>
-            <rect x="14" y="18" width="122" height="22" rx="8" fill="#fff"/>
-            <rect x="14" y="50" width="122" height="130" rx="6" fill="#111"/>
-            <rect x="22" y="62" width="80" height="6" rx="3" fill="#fff"/>
-            <rect x="22" y="76" width="106" height="6" rx="3" fill="#fff"/>
-            <rect x="22" y="90" width="94" height="6" rx="3" fill="#fff"/>
-            <rect x="0" y="196" width="150" height="44" fill="#000"/>
-            <circle cx="75" cy="218" r="15" fill="none" stroke="#fff" stroke-width="3"/>
-            <path d="M75 212 V224 M70 217 L75 212 L80 217" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
-          </svg>
-          1. Tap Share
-        </div>
-        <div class="shot">
-          <svg viewBox="0 0 150 240" aria-hidden="true">
-            <rect x="2" y="2" width="146" height="236" rx="18" fill="#000" stroke="#fff"/>
-            <rect x="0" y="90" width="150" height="150" fill="#000"/>
-            <rect x="14" y="104" width="122" height="22" rx="6" fill="#fff"/>
-            <rect x="14" y="134" width="122" height="22" rx="6" fill="#fff"/>
-            <rect x="8" y="164" width="134" height="26" rx="7" fill="none" stroke="#fff" stroke-width="2.5"/>
-            <rect x="14" y="170" width="90" height="6" rx="3" fill="#fff"/>
-            <rect x="14" y="200" width="122" height="22" rx="6" fill="#fff"/>
-          </svg>
-          2. Add to Home Screen
-        </div>
-      </div>
-      <ol class="steps-txt">
-        <li>Tap Share at the bottom of Safari.</li>
-        <li>Scroll down and tap Add to Home Screen.</li>
-        <li>Tap Add in the top right.</li>
-      </ol>
-      <div class="done" id="homeDone" style="display:none">Added to Home Screen ✓</div>
+      <p class="lead">This walks you through everything, one step at a time.</p>
       <div class="row">
-        <button class="btn" id="homeNext" disabled>Next</button>
-        <button class="btn ghost" data-go="0">Back</button>
+        <button class="btn" data-go="2">Let's start</button>
       </div>
-      <div class="hint" id="homeHint">Open this app from your Home Screen icon to continue.</div>
     </section>
 
     <!-- Step 2: jailbreak -->
     <section class="step" data-step="2">
-      <h2>First you need a jailbreak</h2>
-      <p>Jailbreak guides are here:<br>
-        <a class="link" href="https://ios.cfw.guide/" target="_blank" rel="noopener">https://ios.cfw.guide/</a>
-      </p>
-      <label class="check">
-        <input type="checkbox" id="jbCheck">
-        <span>I have a jailbreak</span>
-      </label>
+      <h2>First, a jailbreak</h2>
+      <p class="lead">You need a jailbreak before you start. Guides are here:</p>
+      <div class="card">
+        <div class="item"><a class="link" href="https://ios.cfw.guide/" target="_blank" rel="noopener">ios.cfw.guide</a></div>
+      </div>
+      <div class="card">
+        <label class="item check">
+          <span>I have a jailbreak</span>
+          <input type="checkbox" id="jbCheck">
+        </label>
+      </div>
       <div class="row">
         <button class="btn" id="jbNext" disabled>Next</button>
-        <button class="btn ghost" data-go="1">Back</button>
+        <button class="btn text" data-go="0">Back</button>
       </div>
-      <div class="hint" id="jbHint">Tick the checkmark to continue.</div>
+      <div class="hint" id="jbHint">Turn the switch on to continue.</div>
     </section>
 
     <!-- Step 3: sources -->
     <section class="step" data-step="3">
-      <h2>First step: add all the sources</h2>
-      <p>Tap Add to Sileo next to each source.</p>
-      <div class="src-list" id="sourceList"></div>
-      <label class="check">
-        <input type="checkbox" id="srcCheck">
-        <span>I have added all the sources</span>
-      </label>
+      <h2>Add all the sources</h2>
+      <p class="lead">Tap Add to Sileo next to each source.</p>
+      <div class="card src-list" id="sourceList"></div>
+      <div class="card">
+        <label class="item check">
+          <span>I have added all the sources</span>
+          <input type="checkbox" id="srcCheck">
+        </label>
+      </div>
       <div class="row">
         <button class="btn" id="srcNext" disabled>Next</button>
-        <button class="btn ghost" data-go="2">Back</button>
+        <button class="btn text" data-go="2">Back</button>
       </div>
-      <div class="hint" id="srcHint">Tick the checkmark to continue.</div>
+      <div class="hint" id="srcHint">Turn the switch on to continue.</div>
     </section>
 
     <!-- Step 4: tweaks -->
     <section class="step" data-step="4">
       <h2>Tweaks</h2>
-      <div class="warn">Warning: some of these tweaks are not needed. You don't have to install all of them.</div>
-      <ul class="tweaks">
-        <li>Aerial</li><li>AniTime AOD</li><li>BatteryIco from Island</li><li>CCaster</li>
-        <li>ControlCenter18</li><li>Custom Zoom</li><li>Ermete</li><li>Ersatz</li>
-        <li>Fake Update</li><li>FingerLock</li><li>Gestures16</li><li>Glint</li>
-        <li>Gravitation Việt Hoá</li><li>HideSerialNumber</li><li>Insula</li><li>LarpRom27 Animations</li>
-        <li>LastLook</li><li>Liquid Siri</li><li>MistLock</li><li>MobileGoose</li>
-        <li>MusicPill</li><li>OP About Phone</li><li>Palette18</li><li>Parallel Animations</li>
-        <li>PopOutButtons</li><li>PortraitXI</li><li>Shuffle</li><li>Smooth Zoom</li>
-        <li>SnowBoard</li><li>Speedy</li><li>StandBy LarpRom16</li><li>Taffy</li>
-      </ul>
+      <div class="warn">Some of these tweaks are not needed. You don't have to install all of them.</div>
+      <div class="card">
+        <ul class="tweak-list">
+          <li>Aerial</li><li>AniTime AOD</li><li>BatteryIco from Island</li><li>CCaster</li>
+          <li>ControlCenter18</li><li>Custom Zoom</li><li>Ermete</li><li>Ersatz</li>
+          <li>Fake Update</li><li>FingerLock</li><li>Gestures16</li><li>Glint</li>
+          <li>Gravitation Việt Hoá</li><li>HideSerialNumber</li><li>Insula</li><li>LarpRom27 Animations</li>
+          <li>LastLook</li><li>Liquid Siri</li><li>MistLock</li><li>MobileGoose</li>
+          <li>MusicPill</li><li>OP About Phone</li><li>Palette18</li><li>Parallel Animations</li>
+          <li>PopOutButtons</li><li>PortraitXI</li><li>Shuffle</li><li>Smooth Zoom</li>
+          <li>SnowBoard</li><li>Speedy</li><li>StandBy LarpRom16</li><li>Taffy</li>
+        </ul>
+      </div>
       <div class="row">
         <button class="btn" data-go="5">Next</button>
-        <button class="btn ghost" data-go="3">Back</button>
+        <button class="btn text" data-go="3">Back</button>
       </div>
     </section>
 
@@ -286,9 +218,9 @@ p{color:#333;line-height:1.4;font-size:11.5px;margin:0 0 8px;text-align:center}
     <section class="step" data-step="5">
       <h2>Setup</h2>
       <div class="big">Setup is ready!</div>
-      <p>You're all set. Enjoy LARP ROM 18.</p>
+      <p class="lead">You're all set. Enjoy LARP ROM 18.</p>
       <div class="row">
-        <button class="btn ghost" id="restartBtn">Back (restart)</button>
+        <button class="btn" id="restartBtn">Back to start</button>
       </div>
     </section>
   </div>
@@ -327,8 +259,9 @@ p{color:#333;line-height:1.4;font-size:11.5px;margin:0 0 8px;text-align:center}
   var list = $("#sourceList");
   SOURCES.forEach(function (u) {
     var row = document.createElement("div");
-    row.className = "src";
+    row.className = "item";
     var t = document.createElement("span");
+    t.className = "sub";
     t.textContent = u;
     var a = document.createElement("a");
     a.className = "mini";
@@ -339,21 +272,11 @@ p{color:#333;line-height:1.4;font-size:11.5px;margin:0 0 8px;text-align:center}
     list.appendChild(row);
   });
 
-  // Home Screen detection: when opened from the Home Screen, the app knows
+  // Home Screen detection: true when opened from the Home Screen icon
   function isInstalled() {
     return window.navigator.standalone === true ||
            (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
   }
-  // Next on this step only unlocks when the app is running from the Home Screen
-  var homeNext = $("#homeNext"), homeHint = $("#homeHint");
-  function syncHome() {
-    var ok = isInstalled();
-    homeNext.disabled = !ok;
-    $("#homeDone").style.display = ok ? "block" : "none";
-    homeHint.style.opacity = ok ? "0" : "1";
-  }
-  syncHome();
-  homeNext.addEventListener("click", function () { if (!homeNext.disabled) goTo(2); });
 
   // Not on the Home Screen: show only the install screen, never the code screen
   if (!isInstalled()) {
@@ -388,7 +311,7 @@ p{color:#333;line-height:1.4;font-size:11.5px;margin:0 0 8px;text-align:center}
     b.addEventListener("click", function () { goTo(Number(b.dataset.go)); });
   });
 
-  // Checkmarks gate Next: greyed out until ticked
+  // Switches gate Next: greyed out until switched on
   function gate2(checkId, nextId, hintId, nextStep) {
     var c = $(checkId), n = $(nextId), h = $(hintId);
     function sync() {
@@ -398,18 +321,17 @@ p{color:#333;line-height:1.4;font-size:11.5px;margin:0 0 8px;text-align:center}
     c.addEventListener("change", sync);
     n.addEventListener("click", function () { if (!n.disabled) goTo(nextStep); });
     sync();
-    return function reset() { if (!(checkId === "#homeCheck" && isInstalled())) c.checked = false; sync(); };
+    return function reset() { c.checked = false; sync(); };
   }
-  function resetHome() { syncHome(); }
-  var resetJb   = gate2("#jbCheck", "#jbNext", "#jbHint", 3);
-  var resetSrc  = gate2("#srcCheck", "#srcNext", "#srcHint", 4);
+  var resetJb  = gate2("#jbCheck", "#jbNext", "#jbHint", 3);
+  var resetSrc = gate2("#srcCheck", "#srcNext", "#srcHint", 4);
 
   // Restart: back to the code screen
   $("#restartBtn").addEventListener("click", function () {
     menu.classList.remove("show");
     gate.classList.remove("hide");
     codeInput.value = "";
-    resetHome(); resetJb(); resetSrc();
+    resetJb(); resetSrc();
     goTo(0);
   });
 })();
